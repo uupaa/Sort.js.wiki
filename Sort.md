@@ -1,82 +1,34 @@
-# Sort.js
+## API
 
-Sort.js は、配列のソート機能を提供します。
+```js
+var Sort = {
+    "nat":          Sort_nat,       // Sort.nat(source:StringArray, ignoreCase:Boolean = false):StringArray
+    "number":       Sort_number,    // Sort.number(source:NumberArray):NumberArray
+    "random":       Sort_random,    // Sort.random(source:Array):Array
+};
+```
 
-<a name="Sort.nat">
 ## Sort.nat
 
 Sort.nat(source:StringArray, ignoreCase:Boolean = false):StringArray は、文字列を人間からみて自然な順番にソートします。
 
 ```js
-function Sort_nat(source,       // @arg StringArray: source. ["abc100", "abc1", "abc10"]
-                  ignoreCase) { // @arg Boolean(= false): true is case-insensitive
-                                // @ret StringArray: sorted array. ["abc1", "abc10", "abc100"]
-                                // @help: Sort.nat
-                                // @desc: nat sort
-
-    function toNumberArray(str) {
-        return str.split(/(\d+)/).reduce(function(prev, next) {
-                    if (next !== "") {
-                        if (isNaN(next)) {
-                            next.split("").forEach(function(v) {
-                                prev.push( v.charCodeAt(0) );
-                            });
-                        } else {
-                            prev.push(+next);
-                        }
-                    }
-                    return prev;
-                }, []);
-    }
-
-    var cache = {}; // { keyword: [number, ...], ... }
-
-    return source.sort(function(a, b) {
-        var aa, bb;
-
-        if (a in cache) {
-            aa = cache[a];
-        } else {
-            cache[a] = aa = toNumberArray( ignoreCase ? a.toLowerCase() : a );
-        }
-        if (b in cache) {
-            bb = cache[b];
-        } else {
-            cache[b] = bb = toNumberArray( ignoreCase ? b.toLowerCase() : b );
-        }
-        var x = 0, y = 0, i = 0, iz = aa.length;
-
-        for (; i < iz; ++i) {
-            x = aa[i] || 0;
-            y = bb[i] || 0;
-            if (x !== y) {
-                return x - y;
-            }
-        }
-        return a.length - b.length;
-    });
-}
+var source =                      ["document", "document new", "document 2013-12-31", "document new new", "document 2013-12-31 new"];
+var sorted = Sort.nat(source); // ["document", "document new", "document new new", "document 2013-12-31", "document 2013-12-31 new"]
 ```
+
+## Sort.number
+
+Sort.number(source:NumberArray):NumberArray は、source を昇順にソートします。
 
 ```js
-var array = ["document", "document new", "document 2013-12-31", "document new new", "document 2013-12-31 new"];
-var sorted = Sort.nat(array); // ["document", "document new", "document new new", "document 2013-12-31", "document 2013-12-31 new"]
+
+Sort.number([3, 1, 2]) // [1, 2, 3]
 ```
 
-<a name="Sort.random">
 ## Sort.random
 
 Sort.random(source:Array):Array は、source をランダムソートします。
 
-```js
-function Sort_random(source) { // @arg Array: source.
-                               // @ret Array: sorted array.
-                               // @help: Sort.random
-                               // @desc: random sort
 
-    return source.sort(function(a, b) {
-        return Math.round( Math.random() ) - 0.5;
-    });
-}
-```
 
