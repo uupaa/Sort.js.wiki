@@ -1,1 +1,1 @@
-Sort.js は、Natソート、Numberソート、ランダムソート機能を提供します。
+Sort.js は, Natソート, Numberソート, ランダムソート機能を提供します。
