@@ -1,4 +1,8 @@
-## API
+# API
+
+Sort オブジェクトは WebModule 名前空間に配置されています。  
+利用時は `window.WebModule.Sort.xxx` と記述してください。
+
 
 ```js
 var Sort = {
