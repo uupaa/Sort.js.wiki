@@ -1,2 +1,3 @@
-- [Home](./Home)
-    - [API](./Sort)
+[Home](./Home)
+
+- [API](./Sort)
